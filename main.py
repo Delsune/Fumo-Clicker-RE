@@ -10,7 +10,7 @@ pg.init()
 WIDTH = 1680
 HEIGHT = 840
 
-SCREEN = pg.display.set_mode(WIDTH, HEIGHT)
+SCREEN = pg.display.set_mode((WIDTH, HEIGHT))
 CLOCK = pg.time.Clock()
 
 running = True
@@ -48,7 +48,7 @@ while running == True:
     fumo()
     font_and_fumos()
 
-    if pg.mouse.get_just_pressed()[0]:
+    if pg.mouse.get_pressed()[0]:
         number += 1
         font_and_fumos()
 
