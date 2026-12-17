@@ -51,6 +51,7 @@ while running == True:
     if pg.mouse.get_pressed()[0]:
         number += 1
         font_and_fumos()
+        pg.time.wait(150)
 
     pg.display.flip()
 
