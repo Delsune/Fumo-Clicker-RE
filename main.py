@@ -21,15 +21,27 @@ running = True
 
 
 # Fumo settings
-def Mystia():
+def mystia():
     sparrow = pg.image.load("Mystia-Fumo.jpg")
     SCREEN.blit(sparrow, ((SCREEN.get_width() / 2) - 225, (SCREEN.get_height() / 2) - 225))
 
 
-def Udonge():
+def udonge():
     reisen = pg.image.load("Udonge_Fumo.jpeg")
-    SCREEN.blit(reisen, ((SCREEN.get_width() / 2) - 225, (SCREEN.get_height() / 2) - 225))
+    SCREEN.blit(reisen, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
 
+
+def reimu():
+    red_and_white = pg.image.load("Reimu-Fumo")
+    SCREEN.blit(red_and_white, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+
+def satori():
+    komeiji = pg.image.load("Satori-Fumo.jpg")
+    SCREEN.blit(komeiji,  ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+
+def ran():
+    best_girl = pg.image.load("Ran-Fumo.jpg")
+    SCREEN.blit(best_girl, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
 
 # Fumo amount
 def font_and_fumos():
@@ -41,7 +53,7 @@ def font_and_fumos():
 
 def increment_upgrade():
     increment = font.render("Fumo Power: " + str(increment_cost), 30, False)
-    SCREEN.blit(increment, (0, SCREEN.get_height() - 100))
+    SCREEN.blit(increment, (0, SCREEN.get_height() - 102.5))
 
 
 # Main loop
@@ -52,7 +64,16 @@ while running == True:
 
     SCREEN.fill("white")
 
-    
+    if number < 1000000:
+        mystia()
+    elif number >= 1000000 and number < 5000000:
+        reimu()
+    elif number >= 5000000 and number < 10000000:
+        udonge()
+    elif number >= 10000000 and number < 20000000:
+        satori()
+    else:
+        ran()
 
     font_and_fumos()
     increment_upgrade()
@@ -62,7 +83,7 @@ while running == True:
         if pg.mouse.get_pressed()[0]:
             number += click_amount
             font_and_fumos()
-            pg.time.wait(500)
+            pg.time.wait(250)
 
     if (pg.mouse.get_pos() >= (0, SCREEN.get_height() - 150) and
         pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, SCREEN.get_height() - 50)):
