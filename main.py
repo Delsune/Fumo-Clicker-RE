@@ -20,40 +20,46 @@ CLOCK = pg.time.Clock()
 running = True
 
 
+# Function to add things to the window
+def add_to_screen(thing, x, y):
+    SCREEN.blit(thing, x, y)
+
+
 # Fumo settings
 def mystia():
     sparrow = pg.image.load("Mystia-Fumo.jpg")
-    SCREEN.blit(sparrow, ((SCREEN.get_width() / 2) - 225, (SCREEN.get_height() / 2) - 225))
+    add_to_screen(sparrow, (SCREEN.get_width() / 2) - 225, (SCREEN.get_height() / 2) - 225)
 
 
 def udonge():
     reisen = pg.image.load("Udonge_Fumo.jpeg")
-    SCREEN.blit(reisen, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+    add_to_screen(reisen, (SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300)
 
 
 def reimu():
     red_and_white = pg.image.load("Reimu-Fumo")
-    SCREEN.blit(red_and_white, ((SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300))
+    add_to_screen(red_and_white, (SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300)
 
 def satori():
     komeiji = pg.image.load("Satori-Fumo.jpg")
-    SCREEN.blit(komeiji,  ((SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300))
+    add_to_screen(komeiji,  (SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300)
 
 def ran():
     best_girl = pg.image.load("Ran-Fumo.jpg")
-    SCREEN.blit(best_girl, ((SCREEN.get_width() / 2) - 100, (SCREEN.get_height() / 2) - 300))
+    add_to_screen(best_girl, (SCREEN.get_width() / 2) - 100, (SCREEN.get_height() / 2) - 300)
+
 
 # Fumo amount
 def font_and_fumos():
     fumos = font.render("Mystia Fumos: ", 30, False)
     listed = font.render(f"{number}", 30, False)
-    SCREEN.blit(listed, (170, 2.25))
-    SCREEN.blit(fumos, (0,0))
+    add_to_screen(listed, 170, 2.25)
+    add_to_screen(fumos, 0, 0)
 
 
 def increment_upgrade():
     increment = font.render("Fumo Power: " + str(increment_cost), 30, False)
-    SCREEN.blit(increment, (0, SCREEN.get_height() - 102.5))
+    add_to_screen(increment, 0, SCREEN.get_height() - 102.5)
 
 
 # Main loop
