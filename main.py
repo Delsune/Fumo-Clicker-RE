@@ -151,8 +151,11 @@ while running == True:
             font_and_fumos()
             pg.time.wait(250)
 
-    if (pg.mouse.get_pos() >= (0, SCREEN.get_height()) and
-        pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, SCREEN.get_height())):
+    if (pg.mouse.get_pos() >= (0, 
+                               SCREEN.get_height() - (102.5 + 30)) 
+        and
+        pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, 
+                               SCREEN.get_height() - (102.5 - 30))):
         if pg.mouse.get_pressed()[0] and number >= increment_cost:
             number -= increment_cost
             click_amount *= 2
