@@ -59,9 +59,7 @@ def ran():
 
 # Fumo amount
 def font_and_fumos():
-    fumos = font.render("Fumos: ", 30, False)
-    listed = font.render(f"{number}", 30, False)
-    add_to_screen(listed, 90, 2.25)
+    fumos = font.render("Fumos: " + str(number), 30, False)
     add_to_screen(fumos, 0,0)
 
 
@@ -71,7 +69,7 @@ def increment_upgrade():
 
 
 def autoplay():
-    auto = font.render("Auto Ability: " + str(auto_cost), 30, False)
+    auto = font.render("Auto Power: " + str(auto_cost), 30, False)
     add_to_screen(auto, 0, SCREEN.get_height() - 750)
 
 
