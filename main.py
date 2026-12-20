@@ -33,15 +33,15 @@ def udonge():
 
 def reimu():
     red_and_white = pg.image.load("Reimu-Fumo")
-    SCREEN.blit(red_and_white, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+    SCREEN.blit(red_and_white, ((SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300))
 
 def satori():
     komeiji = pg.image.load("Satori-Fumo.jpg")
-    SCREEN.blit(komeiji,  ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+    SCREEN.blit(komeiji,  ((SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300))
 
 def ran():
     best_girl = pg.image.load("Ran-Fumo.jpg")
-    SCREEN.blit(best_girl, ((SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 300))
+    SCREEN.blit(best_girl, ((SCREEN.get_width() / 2) - 100, (SCREEN.get_height() / 2) - 300))
 
 # Fumo amount
 def font_and_fumos():
