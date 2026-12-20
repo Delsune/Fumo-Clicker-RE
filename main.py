@@ -7,6 +7,7 @@ pg.init()
 number = 0 # Number of fumos counted
 click_amount = 1 # Fumos/click
 increment_cost = 1 # Cost of increment upgrades
+auto_cost = 1 # Cost of autos
 font = pg.font.SysFont("Times New Roman", 28) # Font used for text
 
 
@@ -20,8 +21,15 @@ CLOCK = pg.time.Clock()
 running = True
 
 
+# Helper functions
 def add_to_screen(thing, x, y):
     SCREEN.blit(thing, (x, y))
+
+
+# Collision shape for fumo
+def fumo_collision():
+    pg.draw.circle(SCREEN, (255, 0, 0), [SCREEN.get_width() / 2, SCREEN.get_height() / 2], 300, 3)
+
 
 # Fumo settings
 def mystia():
@@ -36,27 +44,35 @@ def udonge():
 
 def reimu():
     red_and_white = pg.image.load("Reimu-Fumo")
-    add_to_screen(red_and_white, (SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300)
+    add_to_screen(red_and_white, (SCREEN.get_width() / 2) - 210, (SCREEN.get_height() / 2) - 335)
+
 
 def satori():
-    komeiji = pg.image.load("Satori-Fumo.jpg")
-    add_to_screen(komeiji, (SCREEN.get_width() / 2), (SCREEN.get_height() / 2) - 300)
+    komeiji = pg.image.load("Satori-Fumo.png")
+    add_to_screen(komeiji, (SCREEN.get_width() / 2) - 220, (SCREEN.get_height() / 2))
+
 
 def ran():
     best_girl = pg.image.load("Ran-Fumo.jpg")
-    add_to_screen(best_girl, (SCREEN.get_width() / 2) - 100, (SCREEN.get_height() / 2) - 300)
+    add_to_screen(best_girl, (SCREEN.get_width() / 2) - 150, (SCREEN.get_height() / 2))
+
 
 # Fumo amount
 def font_and_fumos():
-    fumos = font.render("Mystia Fumos: ", 30, False)
+    fumos = font.render("Fumos: ", 30, False)
     listed = font.render(f"{number}", 30, False)
-    add_to_screen(listed, 170, 2.25)
+    add_to_screen(listed, 90, 2.25)
     add_to_screen(fumos, 0,0)
 
 
 def increment_upgrade():
     increment = font.render("Fumo Power: " + str(increment_cost), 30, False)
-    SCREEN.blit(increment, (0, SCREEN.get_height() - 102.5))
+    add_to_screen(increment, 0, SCREEN.get_height() - 102.5)
+
+
+def autoplay():
+    auto = font.render("Auto Ability: " + str(auto_cost), 30, False)
+    add_to_screen(auto, 0, SCREEN.get_height() - 750)
 
 
 # Main loop
@@ -66,6 +82,8 @@ while running == True:
             running = False 
 
     SCREEN.fill("white")
+
+    fumo_collision()
 
     if number < 1000000:
         mystia()
@@ -80,16 +98,17 @@ while running == True:
 
     font_and_fumos()
     increment_upgrade()
+    autoplay()
 
-    if (pg.mouse.get_pos() >= ((SCREEN.get_width() /2) - 250, (SCREEN.get_height() / 2) - 200) and 
-        pg.mouse.get_pos() <= ((SCREEN.get_width() /2) + 250, (SCREEN.get_height() / 2) + 200)):
+    if (pg.mouse.get_pos() <= ((SCREEN.get_width() / 2) + 300, (SCREEN.get_height() / 2) + 300) and
+        pg.mouse.get_pos() >= ((SCREEN.get_width() / 2) - 300, (SCREEN.get_height() /2) - 300)):
         if pg.mouse.get_pressed()[0]:
             number += click_amount
             font_and_fumos()
             pg.time.wait(250)
 
-    if (pg.mouse.get_pos() >= (0, SCREEN.get_height() - 150) and
-        pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, SCREEN.get_height() - 50)):
+    if (pg.mouse.get_pos() >= (0, SCREEN.get_height()) and
+        pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, SCREEN.get_height())):
         if pg.mouse.get_pressed()[0] and number >= increment_cost:
             number -= increment_cost
             click_amount *= 2
