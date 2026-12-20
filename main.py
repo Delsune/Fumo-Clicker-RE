@@ -28,7 +28,7 @@ def add_to_screen(thing, x, y):
 
 # Collision shape for fumo
 def fumo_collision():
-    pg.draw.circle(SCREEN, (255, 0, 0), [SCREEN.get_width() / 2, SCREEN.get_height() / 2], 300, 3)
+    pg.draw.circle(SCREEN, (255, 0, 0), [SCREEN.get_width() / 2, SCREEN.get_height() / 2], 400, 3)
 
 
 # Fumo settings
@@ -44,17 +44,17 @@ def udonge():
 
 def reimu():
     red_and_white = pg.image.load("Reimu-Fumo")
-    add_to_screen(red_and_white, (SCREEN.get_width() / 2) - 210, (SCREEN.get_height() / 2) - 335)
+    add_to_screen(red_and_white, (SCREEN.get_width() / 2) - 200, (SCREEN.get_height() / 2) - 335)
 
 
 def satori():
     komeiji = pg.image.load("Satori-Fumo.png")
-    add_to_screen(komeiji, (SCREEN.get_width() / 2) - 220, (SCREEN.get_height() / 2))
+    add_to_screen(komeiji, (SCREEN.get_width() / 2) - 220, (SCREEN.get_height() / 2) - 200)
 
 
 def ran():
     best_girl = pg.image.load("Ran-Fumo.jpg")
-    add_to_screen(best_girl, (SCREEN.get_width() / 2) - 150, (SCREEN.get_height() / 2))
+    add_to_screen(best_girl, (SCREEN.get_width() / 2) - 150, (SCREEN.get_height() / 2) - 200)
 
 
 # Fumo amount
