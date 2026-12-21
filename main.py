@@ -141,21 +141,21 @@ while running == True:
     increment_upgrade()
     autoplay()
 
-    if (pg.mouse.get_pos() <= ((SCREEN.get_width() / 2) + 300, 
-                               (SCREEN.get_height() / 2) + 300) 
+    if (pg.mouse.get_pos() <= ((SCREEN.get_width() / 2) + 400, 
+                               (SCREEN.get_height() / 2) + 400) 
         and
-        pg.mouse.get_pos() >= ((SCREEN.get_width() / 2) - 300, 
-                               (SCREEN.get_height() /2) - 300)):
+        pg.mouse.get_pos() >= ((SCREEN.get_width() / 2) - 400, 
+                               (SCREEN.get_height() /2) - 400)):
         if pg.mouse.get_pressed()[0]:
             number += click_amount
             font_and_fumos()
             pg.time.wait(250)
 
     if (pg.mouse.get_pos() >= (0, 
-                               SCREEN.get_height() - (102.5 + 30)) 
-        and
-        pg.mouse.get_pos() <= (SCREEN.get_width() - 1480, 
-                               SCREEN.get_height() - (102.5 - 30))):
+                               (SCREEN.get_height() - 132.5)) 
+        and 
+        pg.mouse.get_pos() <= ((SCREEN.get_width() - 1480), 
+                               (SCREEN.get_height() - 72.5))):
         if pg.mouse.get_pressed()[0] and number >= increment_cost:
             number -= increment_cost
             click_amount *= 2
