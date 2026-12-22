@@ -21,3 +21,6 @@ __Linux/Mac__
   3. Install git from either git-scm.com (Mac) or "sudo [package manager] -S git" (Linux distros)
   4. Clone the repository into your desired directory with "git clone https://github.com/Delsune/Fumo-Clicker.git" (or using SSH/Github CLI)
   5. Run "python main.py" in your terminal to start the game
+
+-----------------------------------------------------------------------------------------------------------
+Original Fumo Clicker is now officially deprecated.
