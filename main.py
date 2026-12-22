@@ -93,11 +93,11 @@ while running == True:
 
     if number < 1000000:
         mystia()
-    elif number >= 1000000 and number < 5000000:
+    elif number >= 1000000 and number < 1000000000:
         reimu()
-    elif number >= 5000000 and number < 10000000:
+    elif number >= 1000000000 and number < 1000000000000:
         udonge()
-    elif number >= 10000000 and number < 20000000:
+    elif number >= 1000000000000 and number < 1000000000000000:
         satori()
     else:
         ran()
@@ -120,7 +120,7 @@ while running == True:
             increment_cost *= 2
             pg.time.wait(500)
 
-    if number >= 1000000000000000:
+    if number >= 5000000000000000:
         rebirth()
         pg.draw.rect(SCREEN, (0, 0, 0), pg.Rect(0, SCREEN.get_height() - 750, 150, 30), 2)
         if (0 <= x_pos <= SCREEN.get_width() - 1480) and (SCREEN.get_height() - 720 <= y_pos <= SCREEN.get_height() - 780):
