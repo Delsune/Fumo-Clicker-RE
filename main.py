@@ -7,7 +7,7 @@ pg.init()
 number = 0 # Number of fumos counted
 click_amount = 1 # Fumos/click
 increment_cost = 1 # Cost of increment upgrades
-auto_cost = 1 # Cost of autos
+rebirth_value = 2 # Multiplier for further runs
 font = pg.font.SysFont("Times New Roman", 28) # Font used for text
 
 
@@ -24,16 +24,6 @@ running = True
 # Helper functions
 def add_to_screen(thing, x, y):
     SCREEN.blit(thing, (x, y))
-
-
-# Collision shape for fumo
-def fumo_collision():
-    pg.draw.circle(SCREEN, 
-                   (0, 0, 0), 
-                   [SCREEN.get_width() / 2, 
-                    SCREEN.get_height() / 2], 
-                   400, 
-                   3)
 
 
 # Fumo settings
@@ -78,27 +68,6 @@ def font_and_fumos():
     add_to_screen(fumos, 0,0)
 
 
-# Upgrade collision shapes
-def increment_collision():
-    pg.draw.rect(SCREEN, 
-                 (0, 0, 0), 
-                 pg.Rect(0, 
-                         SCREEN.get_height() - 103, 
-                         150, 
-                         30), 
-                 1)
-
-
-def auto_collision():
-    pg.draw.rect(SCREEN, 
-                 (0, 0, 0), 
-                 pg.Rect(0, 
-                         SCREEN.get_height() - 750, 
-                         140, 
-                         30), 
-                 1)
-
-
 # Upgrades
 def increment_upgrade():
     increment = font.render("Fumo Power: " + str(increment_cost), 30, False)
@@ -107,9 +76,9 @@ def increment_upgrade():
                   SCREEN.get_height() - 102.5)
 
 
-def autoplay():
-    auto = font.render("Auto Power: " + str(auto_cost), 30, False)
-    add_to_screen(auto, 
+def rebirth():
+    restart = font.render("REBIRTH", 30, False)
+    add_to_screen(restart, 
                   0, 
                   SCREEN.get_height() - 750)
 
@@ -121,10 +90,6 @@ while running == True:
             running = False 
 
     SCREEN.fill("white")
-
-    fumo_collision()
-    increment_collision()
-    auto_collision()
 
     if number < 1000000:
         mystia()
@@ -139,28 +104,31 @@ while running == True:
 
     font_and_fumos()
     increment_upgrade()
-    autoplay()
 
-    if (pg.mouse.get_pos() <= ((SCREEN.get_width() / 2) + 400, 
-                               (SCREEN.get_height() / 2) + 400) 
-        and
-        pg.mouse.get_pos() >= ((SCREEN.get_width() / 2) - 400, 
-                               (SCREEN.get_height() /2) - 400)):
+    x_pos, y_pos = pg.mouse.get_pos() # Tracks mouse position
+
+    if ((SCREEN.get_width() / 2) - 400 <= x_pos <= (SCREEN.get_width() / 2) + 400) and ((SCREEN.get_height() / 2) - 400 <= y_pos <= (SCREEN.get_height() / 2) + 400):
         if pg.mouse.get_pressed()[0]:
             number += click_amount
             font_and_fumos()
             pg.time.wait(250)
 
-    if (pg.mouse.get_pos() >= (0, 
-                               (SCREEN.get_height() - 132.5)) 
-        and 
-        pg.mouse.get_pos() <= ((SCREEN.get_width() - 1480), 
-                               (SCREEN.get_height() - 72.5))):
+    if (0 <= x_pos <= SCREEN.get_width() - 1450) and (SCREEN.get_height() - 132.5 <= y_pos <= SCREEN.get_height() - 72.5):
         if pg.mouse.get_pressed()[0] and number >= increment_cost:
             number -= increment_cost
             click_amount *= 2
             increment_cost *= 2
             pg.time.wait(500)
+
+    if number >= 1000000000000000:
+        rebirth()
+        pg.draw.rect(SCREEN, (0, 0, 0), pg.Rect(0, SCREEN.get_height() - 750, 150, 30), 2)
+        if (0 <= x_pos <= SCREEN.get_width() - 1480) and (SCREEN.get_height() - 720 <= y_pos <= SCREEN.get_height() - 780):
+            if pg.mouse.get_pressed()[0]:
+                number = 0
+                increment_cost = 1
+                click_amount = 1 * rebirth_value
+                rebirth_value += 1
 
     pg.display.flip()
 
