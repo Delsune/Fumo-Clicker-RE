@@ -7,7 +7,6 @@ pg.init()
 number = 0 # Number of fumos counted
 click_amount = 1 # Fumos/click
 increment_cost = 1 # Cost of increment upgrades
-rebirth_value = 2 # Multiplier for further runs
 font = pg.font.SysFont("Times New Roman", 28) # Font used for text
 
 
@@ -76,13 +75,6 @@ def increment_upgrade():
                   SCREEN.get_height() - 102.5)
 
 
-def rebirth():
-    restart = font.render("REBIRTH", 30, False)
-    add_to_screen(restart, 
-                  0, 
-                  SCREEN.get_height() - 750)
-
-
 # Main loop
 while running == True:
     for event in pg.event.get():
@@ -105,6 +97,9 @@ while running == True:
     font_and_fumos()
     increment_upgrade()
 
+    if number >= 5000000000000000:
+        rebirth()
+
     x_pos, y_pos = pg.mouse.get_pos() # Tracks mouse position
 
     if ((SCREEN.get_width() / 2) - 400 <= x_pos <= (SCREEN.get_width() / 2) + 400) and ((SCREEN.get_height() / 2) - 400 <= y_pos <= (SCREEN.get_height() / 2) + 400):
@@ -119,16 +114,6 @@ while running == True:
             click_amount *= 2
             increment_cost *= 2
             pg.time.wait(500)
-
-    if number >= 5000000000000000:
-        rebirth()
-        pg.draw.rect(SCREEN, (0, 0, 0), pg.Rect(0, SCREEN.get_height() - 750, 150, 30), 2)
-        if (0 <= x_pos <= SCREEN.get_width() - 1480) and (SCREEN.get_height() - 720 <= y_pos <= SCREEN.get_height() - 780):
-            if pg.mouse.get_pressed()[0]:
-                number = 0
-                increment_cost = 1
-                click_amount = 1 * rebirth_value
-                rebirth_value += 1
 
     pg.display.flip()
 
