@@ -97,9 +97,6 @@ while running == True:
     font_and_fumos()
     increment_upgrade()
 
-    if number >= 5000000000000000:
-        rebirth()
-
     x_pos, y_pos = pg.mouse.get_pos() # Tracks mouse position
 
     if ((SCREEN.get_width() / 2) - 400 <= x_pos <= (SCREEN.get_width() / 2) + 400) and ((SCREEN.get_height() / 2) - 400 <= y_pos <= (SCREEN.get_height() / 2) + 400):
